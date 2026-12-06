@@ -1,0 +1,18 @@
+# Node / PCF
+node_modules/
+out/
+**/generated/
+*.binlog
+
+# .NET
+bin/
+obj/
+.vs/
+*.user
+
+# Signing key (generate your own with pac plugin init)
+*.snk
+
+# OS / editor
+Thumbs.db
+.DS_Store
