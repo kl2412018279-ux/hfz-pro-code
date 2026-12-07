@@ -1,13 +1,14 @@
-# HFZ Pro-Code Extensions (PCF, C# Plug-ins, Custom API, JavaScript)
+# HFZ Operations Platform: Pro-Code + Automation (PCF, C# Plug-ins, Custom API, JavaScript, Power Automate)
 
 Pro-code extensions for **HFZ Operations**, a model-driven Power App for a fictional free-zone leasing team (Units, Tenants, Leases, Permits, Inspections and a Service Desk on Dataverse).
 
-The repo has two parts:
+The repo has three parts:
 
 | Part | What it adds | Tech |
 |---|---|---|
 | **A. Leasing** | Lease Countdown control and a double-booking blocker | PCF (TypeScript + React), C# plug-in |
 | **B. Service Desk** | A Dynamics 365-style case system: SLA timers, queue routing, an Escalate command, form scripting, an hourly SLA flow and unit tests | C# plug-ins, Custom API, JavaScript web resource, Power Automate, xUnit |
+| **C. Automation Hub** | Teams adaptive cards with action buttons, daily lease renewal approvals, try/catch error handling with a reusable child flow, a custom connector to Bank Negara's API, and the whole solution exported to source control | Power Automate, Approvals, Teams, custom connector (OpenAPI), environment variables, Power Platform CLI |
 
 | Piece | Tech | What it does |
 |---|---|---|
@@ -19,6 +20,11 @@ The repo has two parts:
 | **Service Case form script** | JavaScript web resource | SLA at-risk / breached banner, shows Resolved On only when resolved, **Escalate** button that calls the Custom API |
 | **Hourly SLA check** | Power Automate (scheduled) | Every hour marks open cases **At Risk** or **Breached** |
 | **SlaRules tests** | xUnit, .NET 8 | 19 tests for the SLA maths and queue routing |
+| **New case → Teams** | Power Automate + adaptive card | Posts every new case to Teams with **Start work / Escalate / Open case** buttons; the button press updates the case or calls the Custom API |
+| **Lease renewal approval** | Power Automate + Approvals | Daily: leases ending within N days (environment variable) → approval → renew 12 months or mark Expiring and email |
+| **Log flow error** | Child flow + Flow Log table | Reusable error logger called from every flow's **Catch** scope |
+| **HFZ BNM Exchange Rates** | Custom connector (OpenAPI 2.0) | Official Bank Negara Malaysia rates; shows the rent in USD inside the approval |
+| **Solution in Git** | `pac solution export / unpack` | Tables, forms, app, flows, connector, Custom API and plug-in steps as readable files in `solution/src` |
 
 > All data is fictional and lives in a Power Apps Developer environment.
 
@@ -46,7 +52,23 @@ The repo has two parts:
 | ![SLA flow run](docs/screenshots/10-sla-flow-run.png) | ![Unit tests](docs/screenshots/11-unit-tests.png) |
 | Hourly SLA flow run | 19 xUnit tests passing |
 
+![SLA breached banner](docs/screenshots/12-sla-breached-banner.png)
+*Form script shows a live SLA-breached banner on an overdue case.*
+
 ![Escalate result](docs/screenshots/08-escalate-result.png)
+
+### C. Automation Hub
+
+| | |
+|---|---|
+| ![Teams card](docs/screenshots/13-teams-new-case-card.png) | ![Renewal approval](docs/screenshots/14-renewal-approval-usd.png) |
+| New case posted to Teams with action buttons | Renewal approval with rent converted to USD by the BNM connector |
+| ![Approvals history](docs/screenshots/15-approvals-history.png) | ![Lease renewed](docs/screenshots/16-lease-renewed.png) |
+| One approved, one rejected | Approved lease extended 12 months (PCF badge now green) |
+| ![Try catch](docs/screenshots/17-try-catch-run.png) | ![Connector test](docs/screenshots/18-bnm-connector-test.png) |
+| Try fails on purpose → Catch logs it through the child flow | Custom connector test against the live Bank Negara API |
+
+![Renewal flow run](docs/screenshots/19-renewal-flow-run.png)
 
 ---
 
@@ -210,6 +232,82 @@ The test project targets .NET 8 and **links** `SlaRules.cs` directly, so the rul
 
 ---
 
+## C. Automation Hub
+
+Flows that make HFZ Operations run by itself: the right person is told, approves and acts from Teams or Outlook without opening the app.
+
+```mermaid
+flowchart LR
+    NEW[New Service Case] -->|Dataverse trigger| T1[New case to Teams]
+    T1 -->|adaptive card| TEAMS[Teams: Start work / Escalate / Open case]
+    TEAMS -->|Start work| UPD[(Case → In Progress)]
+    TEAMS -->|Escalate| API[hfz_EscalateCase Custom API]
+    SCHED[Daily 9 AM] --> T2[Lease renewal approval]
+    ENV[[Env variable:<br/>HFZ Renewal Window Days]] --> T2
+    BNM[(Bank Negara API)] -->|custom connector| T2
+    T2 -->|Approvals| APPR{Approve?}
+    APPR -->|Yes| REN[(End date +12 months, Active)]
+    APPR -->|No| MAIL[Email + stays Expiring]
+    T1 -. Catch .-> CHILD[Child flow: Log flow error]
+    CHILD --> LOG[(Flow Log table)]
+```
+
+### Flows (all inside the HFZ Platform solution)
+
+| Flow | Trigger | Highlights |
+|---|---|---|
+| **HFZ - New case to Teams** | Dataverse: Service Case added | Adaptive card (FactSet, Submit + OpenUrl actions), **Post adaptive card and wait for a response**, Switch on the button pressed, **Perform a bound action** calls the `hfz_EscalateCase` Custom API |
+| **HFZ - Lease renewal approval** | Recurrence, daily 9 AM (UTC+8) | Reads an **environment variable** for the window, OData filter on Active leases ending soon, marks them Expiring first (no duplicate requests), **Start and wait for an approval**, `addToTime` for +12 months, Outlook email on reject |
+| **HFZ - Log flow error** | Child flow (manual trigger, Respond to a Power App or flow) | Writes Flow Name, Error Message, Run Link and Related Record to the **Flow Log** table |
+| **HFZ - Hourly SLA check** | Recurrence, hourly | From part B: At Risk / Breached for open cases |
+
+### Error handling pattern
+
+```
+Try (Scope)
+   Get my profile → Ask in Teams → Switch (start / escalate)
+Catch (Scope, run after: has failed, has timed out)
+   Filter array on result('Try') where status = Failed
+   Run a Child Flow: HFZ - Log flow error  (flow name, error, run link, case number)
+   Terminate: Failed   ← keeps the failure visible in run history
+```
+
+Tested by escalating a case twice: the Custom API refuses ("This case is already escalated"), Try fails, Catch logs the error with a link to the failed run.
+
+### Custom connector: HFZ BNM Exchange Rates
+
+| Item | Value |
+|---|---|
+| API | `https://api.bnm.gov.my/public` (Bank Negara Malaysia Open API, no key) |
+| Definition | [`connectors/bnm-exchange-rate.swagger.json`](connectors/bnm-exchange-rate.swagger.json) (OpenAPI 2.0) |
+| Operation | `GetExchangeRate` → `/exchange-rate/{currency_code}` |
+| Required header | `Accept: application/vnd.BNM.API.v1+json`, hidden from makers with `x-ms-visibility: internal` |
+| Used in | Renewal approval: *Monthly rent in USD (BNM rate yyyy-mm-dd)* using the average of buying and selling rate |
+
+### ALM: the solution in source control
+
+```powershell
+pac solution export --name HFZPlatform --path .\solution\HFZPlatform.zip --overwrite
+pac solution unpack --zipfile .\solution\HFZPlatform.zip --folder .\solution\src --allowDelete
+```
+
+`solution/src` holds 8 tables (incl. the BPF table), 2 security roles, business rules, the BPF, 4 cloud flows, the model-driven app and site map, a dashboard, the web resource, Custom API, plug-in package and steps, the custom connector and the environment variable, all as diffable XML/JSON. The zip is git-ignored. Before committing, the files were scanned for e-mail addresses and secrets.
+
+### Tests
+
+| # | Scenario | Expected | Result |
+|---|---|---|---|
+| 1 | New case | Teams card with case number, category, priority, due date | ✅ |
+| 2 | **Start work** on the card | Case → In Progress | ✅ |
+| 3 | **Escalate** on the card | Custom API runs: High, Escalated, timeline note | ✅ |
+| 4 | Lease ending within 60 days | Approval request with USD rent | ✅ |
+| 5 | Approve | End date +12 months, Active | ✅ |
+| 6 | Reject | Stays Expiring, email sent | ✅ |
+| 7 | Escalate an already-escalated case from Teams | Try fails → Catch → Flow Log row → run marked Failed | ✅ |
+| 8 | Connector test (USD) | 200 OK with BNM rates | ✅ |
+
+---
+
 ## Registering plug-ins through the Web API
 
 The Plug-in Registration Tool (.NET Framework) could not connect from the work laptop because device security software inspects TLS (`The remote certificate is invalid according to the validation procedure`). The browser and `pac` (.NET 10) trusted the same connection, so:
@@ -237,6 +335,11 @@ All scripts are idempotent: they skip anything that already exists.
 | Table created as `crab7_servicecase` | Created outside the solution, so the default publisher was used | Deleted it, recreated inside **HFZ Platform** (`hfz_` prefix), set HFZ Platform as the preferred solution |
 | Case Number showed `CASE--1001` | Autonumber adds its own dash after the prefix | Prefix changed from `CASE-` to `CASE` |
 | Flow failed: *result must be a valid array* | Designer auto-added a second loop when dynamic content was picked | Rebuilt with one loop and expressions (`outputs('List_open_cases')?['body/value']`, `item()?[...]`) |
+| Teams card showed empty Category and Priority | The Dataverse **trigger** returns choice numbers, not labels (`…FormattedValue` only comes from List rows / Get a row) | Mapped numbers to names with `createArray(...)[sub(value, 814520000)]` |
+| Child flow failed: *hfz_runlink maximum length 100* | Run links are ~160 characters | Raised the column to 1000, then **re-selected the table in the flow step** because the connector caches column metadata |
+| Parent flow looked stuck on *Run a Child Flow* | The parent kept retrying the failing child flow | Fixed the child; cancelled and resubmitted the stuck run |
+| Renewal flow failed: *float invalid parameter* | BNM returns `middle_rate: null` for some sessions | Used the average of buying and selling rates |
+| Solution export failed: BPF entity missing | The Tenant Onboarding BPF's own table was not in the solution | Added the `hfz_tenantonboarding` table to the solution |
 
 ---
 
@@ -253,10 +356,12 @@ hfz-pro-code/
 │  └─ EscalateCase.cs               Custom API implementation
 ├─ plugins/HFZ.Plugins.Tests/       xUnit tests (.NET 8)
 ├─ webresources/hfz_servicecase.js  form script + Escalate button
+├─ connectors/                      custom connector OpenAPI definition
+├─ solution/src/                    whole HFZ Platform solution, unpacked
 ├─ tools/                           Web API registration scripts
 └─ docs/screenshots/
 ```
 
 ## Tools
 
-Power Apps Component Framework · TypeScript · React · C# · .NET Framework 4.8 · .NET 8 · Dataverse SDK · Dataverse Web API · Custom API · JavaScript (Xrm client API) · Power Automate · xUnit · Power Platform CLI · Model-driven apps · Git/GitHub
+Power Apps Component Framework · TypeScript · React · C# · .NET Framework 4.8 · .NET 8 · Dataverse SDK · Dataverse Web API · Custom API · JavaScript (Xrm client API) · Power Automate · Approvals · Teams adaptive cards · Custom connectors (OpenAPI) · Environment variables · Child flows · xUnit · Power Platform CLI · Model-driven apps · Git/GitHub
