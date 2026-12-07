@@ -1,0 +1,188 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{43da78db-1fd4-4892-b201-34a8790e8ccb}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls">
+      <tabs>
+        <tab verticallayout="true" id="{54efaefe-69e1-40a8-9470-e31cafffc2b9}" IsUserDefined="1">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{fec8e2d4-6f90-40af-96fe-8e3e8e2e19da}">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{2f5344cb-a1fa-46e7-a258-c1f301016a35}">
+                        <labels>
+                          <label description="Lease Number" languagecode="1033" />
+                        </labels>
+                        <control id="hfz_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="hfz_name" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7054a889-296b-4869-800a-5bf7d977015c}">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{c8137bc3-20db-44c3-ae3e-7a5eb1afabeb}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Tenant" languagecode="1033" />
+                        </labels>
+                        <control id="hfz_tenant" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hfz_tenant" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{85026cb2-9a1f-4eb2-8477-b953301de9bb}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Unit " languagecode="1033" />
+                        </labels>
+                        <control id="hfz_unit" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hfz_unit" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e3646b12-c6be-4287-8dbd-607b7deccc50}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Start Date" languagecode="1033" />
+                        </labels>
+                        <control id="hfz_startdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="hfz_startdate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2abd19d3-d886-462f-84bf-abc59ef521d1}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description=" End Date " languagecode="1033" />
+                        </labels>
+                        <control id="hfz_enddate" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" datafieldname="hfz_enddate" disabled="false" uniqueid="{4102ccfa-e28f-4786-9414-e901221aab77}" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{40dda528-eea1-4ecc-a46b-84e9e2eda4d0}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Monthly Rent" languagecode="1033" />
+                        </labels>
+                        <control id="hfz_monthlyrent" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="hfz_monthlyrent" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6f1be351-f2cc-4443-8890-53d5036cd614}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Deposit" languagecode="1033" />
+                        </labels>
+                        <control id="hfz_deposit" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="hfz_deposit" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7748b371-e4d7-4fed-96df-49da4a974f1c}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Lease Status" languagecode="1033" />
+                        </labels>
+                        <control id="hfz_leasestatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="hfz_leasestatus" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4d99354b-3bad-46dd-851e-f55f2962f121}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Currency" languagecode="1033" />
+                        </labels>
+                        <control id="transactioncurrencyid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="transactioncurrencyid" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{93c9a6b0-4c2f-4cee-9168-49cc42dd4aba}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{58284141-a9ba-48cd-87df-b555610c9db7}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{06f1d9f6-2ba3-4603-a330-df7a42640ce0}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{c2e807a8-0ebd-43c1-8cd2-4b9d5e50ae93}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{3ad6eb8a-630e-45cd-8281-0fefefe1d083}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{33f04f31-0484-47f5-a02c-93f30f00e414}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{42506953-59e7-43bc-8e4c-20a3ddcf0a4e}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{82122c31-38a3-40f1-b17f-9a0da2cf9fc9}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+      <controlDescriptions>
+        <controlDescription forControl="{4102ccfa-e28f-4786-9414-e901221aab77}">
+          <customControl id="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}">
+            <parameters>
+              <datafieldname>hfz_enddate</datafieldname>
+            </parameters>
+          </customControl>
+          <customControl formFactor="0" name="hfz_HFZ.LeaseCountdown">
+            <parameters>
+              <endDate type="DateAndTime.DateAndTime">hfz_enddate</endDate>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="hfz_HFZ.LeaseCountdown">
+            <parameters>
+              <endDate type="DateAndTime.DateAndTime">hfz_enddate</endDate>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="hfz_HFZ.LeaseCountdown">
+            <parameters>
+              <endDate type="DateAndTime.DateAndTime">hfz_enddate</endDate>
+            </parameters>
+          </customControl>
+        </controlDescription>
+      </controlDescriptions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

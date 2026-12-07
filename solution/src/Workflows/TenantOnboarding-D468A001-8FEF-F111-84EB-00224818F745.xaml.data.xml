@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{d468a001-8fef-f111-84eb-00224818f745}" Name="Tenant Onboarding" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <XamlFileName>/Workflows/TenantOnboarding-D468A001-8FEF-F111-84EB-00224818F745.xaml</XamlFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>4</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>1</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>1</StateCode>
+  <StatusCode>2</StatusCode>
+  <processorder>100</processorder>
+  <RunAs>1</RunAs>
+  <UniqueName>hfz_tenantonboarding</UniqueName>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ProcessTriggerScope>1</ProcessTriggerScope>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>hfz_Tenant</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="Tenant Onboarding" />
+  </LocalizedNames>
+  <labels>
+    <steplabels id="{23885aa5-3d45-4480-96ac-cd3f9e839fdf}">
+      <label languagecode="1033" description="Application" />
+    </steplabels>
+    <steplabels id="{ada0690a-37eb-43e1-b3da-bb50c11f38fa}">
+      <label languagecode="1033" description="Company Name " />
+    </steplabels>
+    <steplabels id="{5adc0fac-a584-4024-9ce2-aa9fd80edea6}">
+      <label languagecode="1033" description="SSM Number" />
+    </steplabels>
+    <steplabels id="{a1a1357b-88bf-47a5-a719-fb9912bc873e}">
+      <label languagecode="1033" description="Contact Person" />
+    </steplabels>
+    <steplabels id="{6d26681e-4d1a-4697-aae3-0f61214ea05c}">
+      <label languagecode="1033" description="Document Check " />
+    </steplabels>
+    <steplabels id="{8e41e036-20ef-4f70-89df-9579eb4a3a74}">
+      <label languagecode="1033" description="Industry" />
+    </steplabels>
+    <steplabels id="{273f1b10-28c6-4de5-b0de-618231bbcb4b}">
+      <label languagecode="1033" description="Phone" />
+    </steplabels>
+    <steplabels id="{1ca5e7e9-dcb1-468b-a5af-6182aa03c891}">
+      <label languagecode="1033" description="Approval" />
+    </steplabels>
+    <steplabels id="{adb1dced-3db3-41ab-bcfa-a9494c2b801c}">
+      <label languagecode="1033" description="Tenant Status" />
+    </steplabels>
+  </labels>
+</Workflow>

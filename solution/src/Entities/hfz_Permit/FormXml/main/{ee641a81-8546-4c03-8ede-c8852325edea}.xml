@@ -1,0 +1,140 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{ee641a81-8546-4c03-8ede-c8852325edea}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls">
+      <tabs>
+        <tab verticallayout="true" id="{465eb822-d750-48a4-b48c-ab7560fea2f6}" IsUserDefined="1">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{9f97e8ed-149e-4bea-a603-057534de5d63}">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{3f4d8a35-ea53-4ba7-8bc1-1c6dd765ea75}">
+                        <labels>
+                          <label description="Permit Number " languagecode="1033" />
+                        </labels>
+                        <control id="hfz_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="hfz_name" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2b68f58d-25b7-4a6a-8457-66cdb1f4ad98}">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8f1069d8-323d-4045-8859-38c5254dca6d}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Tenant " languagecode="1033" />
+                        </labels>
+                        <control id="hfz_tenant" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hfz_tenant" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{89503de2-cb91-4dc3-9cc1-b0028f3839df}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Permit Type " languagecode="1033" />
+                        </labels>
+                        <control id="hfz_permittype" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="hfz_permittype" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{031b9a86-004f-4ce9-b3b5-3df8ef21402f}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Issue Date" languagecode="1033" />
+                        </labels>
+                        <control id="hfz_issuedate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="hfz_issuedate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a74ae21e-00c0-4713-b31b-99f5a5839999}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Expiry Date" languagecode="1033" />
+                        </labels>
+                        <control id="hfz_expirydate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="hfz_expirydate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f799e6b0-8c5f-4a37-9b1b-1ef6cb0c4083}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Permit Status " languagecode="1033" />
+                        </labels>
+                        <control id="hfz_permitstatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="hfz_permitstatus" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{dc736471-ff04-484b-83b5-79e1bcb8513b}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{ba151e49-0a6f-4b81-be1d-4efdf59a752f}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{62e69ae8-ac9e-4f1e-9839-149614e54770}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{93eb33af-9f51-41ea-8bff-be706899902d}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{76a47361-08df-4c97-bbdf-a3540fc6d26a}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{64cf1049-c67a-43cb-9306-0d9396fd667c}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{77ac094f-6a40-4c54-aee6-97bda14125e0}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{a65f0d70-4373-46d5-973e-ba3632dbb43e}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

@@ -1,0 +1,255 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_office365users": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hfz_sharedoffice365users_13f51"
+        },
+        "api": {
+          "name": "shared_office365users"
+        }
+      },
+      "shared_teams": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hfz_sharedteams_9d6a4"
+        },
+        "api": {
+          "name": "shared_teams"
+        }
+      },
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hfz_sharedcommondataserviceforapps_88dc3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_row_is_added,_modified_or_deleted": {
+          "metadata": {
+            "operationMetadataId": "350199ba-cc51-4d4f-a287-1fd7a3567b7f"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 1,
+              "subscriptionRequest/entityname": "hfz_servicecase",
+              "subscriptionRequest/scope": 4
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Try": {
+          "actions": {
+            "Get_my_profile": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "60bb5963-3215-4494-a413-eb3538fa8f23"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_office365users",
+                  "operationId": "MyProfile_V2",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365users"
+                },
+                "parameters": {},
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Ask_in_Teams": {
+              "runAfter": {
+                "Get_my_profile": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "ba4e2e6d-a3bf-4209-8910-d03ead412bd7"
+              },
+              "type": "OpenApiConnectionWebhook",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_teams",
+                  "operationId": "PostCardAndWaitForResponse",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams"
+                },
+                "parameters": {
+                  "poster": "Flow bot",
+                  "location": "Chat with Flow bot",
+                  "body/body/messageBody": "{\n  \"type\": \"AdaptiveCard\",\n  \"$schema\": \"http://adaptivecards.io/schemas/adaptive-card.json\",\n  \"version\": \"1.4\",\n  \"body\": [\n    { \"type\": \"TextBlock\", \"text\": \"New service case\", \"weight\": \"Bolder\", \"size\": \"Medium\", \"color\": \"Accent\" },\n    { \"type\": \"TextBlock\", \"text\": \"@{triggerOutputs()?['body/hfz_casenumber']} · @{triggerOutputs()?['body/hfz_name']}\", \"wrap\": true, \"weight\": \"Bolder\" },\n    { \"type\": \"FactSet\", \"facts\": [\n      { \"title\": \"Category\", \"value\": \"@{createArray('Electrical','Plumbing','Air-conditioning','Access card','Cleaning','Other')[sub(coalesce(triggerOutputs()?['body/hfz_category'], 814520005), 814520000)]}\" },\n      { \"title\": \"Priority\", \"value\": \"@{createArray('High','Normal','Low')[sub(coalesce(triggerOutputs()?['body/hfz_priority'], 814520001), 814520000)]}\" },\n      { \"title\": \"Due by\", \"value\": \"@{convertFromUtc(triggerOutputs()?['body/hfz_dueby'], 'Singapore Standard Time', 'dd MMM yyyy, h:mm tt')}\" }\n    ]},\n    { \"type\": \"TextBlock\", \"text\": \"@{coalesce(triggerOutputs()?['body/hfz_description'], 'No description')}\", \"wrap\": true, \"isSubtle\": true }\n  ],\n  \"actions\": [\n    { \"type\": \"Action.Submit\", \"title\": \"Start work\", \"data\": { \"action\": \"start\" } },\n    { \"type\": \"Action.Submit\", \"title\": \"Escalate\", \"data\": { \"action\": \"escalate\" } },\n    { \"type\": \"Action.OpenUrl\", \"title\": \"Open case\", \"url\": \"https://orgb6852649.crm5.dynamics.com/main.aspx?appid=bcbc6996-95ef-f111-84eb-00224818f745&pagetype=entityrecord&etn=hfz_servicecase&id=@{triggerOutputs()?['body/hfz_servicecaseid']}\" }\n  ]\n}",
+                  "body/body/updateMessage": "Thanks, the case has been updated.",
+                  "body/body/recipient/to": "@{outputs('Get_my_profile')?['body/userPrincipalName']};"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Switch": {
+              "runAfter": {
+                "Ask_in_Teams": [
+                  "Succeeded"
+                ]
+              },
+              "cases": {
+                "Case_1": {
+                  "case": "start",
+                  "actions": {
+                    "Update_a_row": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "279b6a5b-f44d-4b51-b273-76d56041eee4"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "UpdateOnlyRecord",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "hfz_servicecases",
+                          "recordId": "@triggerOutputs()?['body/hfz_servicecaseid']",
+                          "item/hfz_casestatus": 814520001
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    }
+                  }
+                },
+                "Case_2": {
+                  "case": "escalate",
+                  "actions": {
+                    "Escalate_case": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "bc1e3947-f169-4fef-9e2a-7ca363b73eb2"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "PerformBoundAction",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "hfz_servicecases",
+                          "actionName": "Microsoft.Dynamics.CRM.hfz_EscalateCase",
+                          "recordId": "@triggerOutputs()?['body/hfz_servicecaseid']",
+                          "item/Reason": "Escalated from Teams"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    }
+                  }
+                }
+              },
+              "default": {
+                "actions": {}
+              },
+              "expression": "@body('Ask_in_Teams')?['data']?['action']",
+              "metadata": {
+                "operationMetadataId": "90c0496e-0502-4a39-a44d-59db184ef5a7"
+              },
+              "type": "Switch"
+            }
+          },
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "c875afa1-48e2-4555-8057-b6a7486eae0d"
+          },
+          "type": "Scope"
+        },
+        "Catch": {
+          "actions": {
+            "Failed_actions": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "39e59447-3b96-4275-9159-dfbfb4e2f579"
+              },
+              "type": "Query",
+              "inputs": {
+                "from": "@result('Try')",
+                "where": "@equals(item()?['status'], 'Failed')"
+              }
+            },
+            "Run_a_Child_Flow": {
+              "runAfter": {
+                "Failed_actions": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "3a92f090-680f-4b4f-8a8d-6d33649d3b92"
+              },
+              "type": "Workflow",
+              "inputs": {
+                "host": {
+                  "workflowReferenceName": "736568d9-1bf2-f111-a5ee-00224818f745"
+                },
+                "body": {
+                  "text": "@workflow()?['tags']?['flowDisplayName']",
+                  "text_1": "@coalesce(first(body('Failed_actions'))?['error']?['message'], take(string(result('Try')), 1900))",
+                  "text_2": "@concat('https://make.powerautomate.com/environments/', workflow()?['tags']?['environmentName'], '/flows/', workflow()?['name'], '/runs/', workflow()?['run']?['name'])",
+                  "text_3": "@triggerOutputs()?['body/hfz_casenumber']"
+                }
+              }
+            },
+            "Terminate": {
+              "runAfter": {
+                "Run_a_Child_Flow": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "0e2bb357-f669-4b15-a2e7-52746666c724"
+              },
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed",
+                "runError": {
+                  "message": "Logged to Flow Log"
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Try": [
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "b1ae3227-3554-4d73-a142-dc776d656760"
+          },
+          "type": "Scope"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{1d90a182-8bef-f111-84eb-00224818f745}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hfz_name" select="1" icon="1" preview="1">
+        <row name="result" id="hfz_unitid">
+          <cell name="hfz_name" width="200" />
+          <cell name="hfz_unitstatus" width="200" />
+          <cell name="hfz_monthlyrent" width="200" />
+          <cell name="hfz_sizesqft" width="200" />
+          <cell name="hfz_zone" width="200" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="true">
+        <entity name="hfz_unit">&lt;attribute name="hfz_name" /&gt;&lt;attribute name="hfz_unitstatus" /&gt;&lt;attribute name="hfz_monthlyrent" /&gt;&lt;attribute name="hfz_sizesqft" /&gt;&lt;attribute name="hfz_zone" /&gt;
+        <attribute name="hfz_name" /><attribute name="hfz_unitstatus" /><attribute name="hfz_monthlyrent" /><attribute name="hfz_sizesqft" /><attribute name="hfz_zone" /><attribute name="hfz_unitid" /><filter type="and"><condition attribute="hfz_unitstatus" operator="eq" value="814520000" /></filter></entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Vacant Units" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

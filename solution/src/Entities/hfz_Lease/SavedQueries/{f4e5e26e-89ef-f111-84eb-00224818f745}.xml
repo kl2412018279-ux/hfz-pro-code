@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{f4e5e26e-89ef-f111-84eb-00224818f745}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hfz_name" select="1" icon="1" preview="1">
+        <row name="result" id="hfz_leaseid">
+          <cell name="hfz_name" width="200" />
+          <cell name="hfz_enddate" width="200" />
+          <cell name="hfz_leasestatus" width="200" />
+          <cell name="hfz_monthlyrent" width="200" />
+          <cell name="hfz_tenant" width="200" />
+          <cell name="hfz_unit" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="true">
+        <entity name="hfz_lease">&lt;attribute name="hfz_name" /&gt;&lt;attribute name="hfz_enddate" /&gt;&lt;attribute name="hfz_leasestatus" /&gt;&lt;attribute name="hfz_monthlyrent" /&gt;&lt;attribute name="hfz_tenant" /&gt;
+        
+        <attribute name="hfz_name" /><attribute name="hfz_enddate" /><attribute name="hfz_leasestatus" /><attribute name="hfz_monthlyrent" /><attribute name="hfz_tenant" /><attribute name="hfz_leaseid" /><filter type="and"><condition attribute="hfz_enddate" operator="next-x-days" value="90" /><condition attribute="hfz_leasestatus" operator="eq" value="814520000" /></filter><order attribute="hfz_enddate" descending="false" /><attribute name="hfz_unit" /></entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Expiring in 90 Days" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

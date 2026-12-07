@@ -1,0 +1,220 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{712a9fc6-75e5-490e-8bd5-508e4193570a}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls">
+      <tabs>
+        <tab verticallayout="true" id="{1cb1fe97-cce4-4a88-8fd8-e489d9fe2ae0}" IsUserDefined="1">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{15397090-f193-430b-8b28-9e6ac3a527a6}">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{ab840679-046f-4459-bd65-8eb559bac6c5}" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{47ae73eb-e337-4608-a727-7f445410fee8}">
+                        <labels>
+                          <label description="Title" languagecode="1033" />
+                        </labels>
+                        <control id="hfz_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="hfz_name" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a8997463-a11a-4aab-9eb8-86d8a3cc5ca2}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Case Number" languagecode="1033" />
+                        </labels>
+                        <control id="hfz_casenumber" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="hfz_casenumber" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6648629d-2c56-4871-8858-01d87ee7d66b}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Tenant" languagecode="1033" />
+                        </labels>
+                        <control id="hfz_tenant" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hfz_tenant" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{26522381-8b4d-433c-952f-d350accfc840}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Unit" languagecode="1033" />
+                        </labels>
+                        <control id="hfz_unit" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hfz_unit" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6c00d9a1-299c-482a-a622-0775d97dc775}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Category" languagecode="1033" />
+                        </labels>
+                        <control id="hfz_category" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="hfz_category" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d9e63ad4-71e5-4539-8208-e0edbc97a66c}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Priority" languagecode="1033" />
+                        </labels>
+                        <control id="hfz_priority" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="hfz_priority" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{17346886-11eb-4fe9-885f-e32a8f42c127}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Case Status" languagecode="1033" />
+                        </labels>
+                        <control id="hfz_casestatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="hfz_casestatus" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{83c07004-56dd-443a-9255-81ce804b6ad9}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Description" languagecode="1033" />
+                        </labels>
+                        <control id="hfz_description" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="hfz_description" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0a333d44-6d31-485e-9cc6-6d7a6b69f9d7}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Due By" languagecode="1033" />
+                        </labels>
+                        <control id="hfz_dueby" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="hfz_dueby" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6bb00885-312d-4aa0-b88c-fb8797e526ed}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="SLA Status" languagecode="1033" />
+                        </labels>
+                        <control id="hfz_slastatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="hfz_slastatus" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{1712f99b-0ebe-4918-a563-9949ab53edba}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Resolved On " languagecode="1033" />
+                        </labels>
+                        <control id="hfz_resolvedon" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="hfz_resolvedon" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b9162b2e-bbc2-4180-840b-0c95fbe791e2}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Escalated" languagecode="1033" />
+                        </labels>
+                        <control id="hfz_escalated" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="hfz_escalated" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell locklevel="0" id="{2c102ddf-3faa-47ce-9d70-60a4f18d67f7}" rowspan="15" colspan="1">
+                        <labels>
+                          <label description="Note Text" languagecode="1033" />
+                        </labels>
+                        <control id="notescontrol" classid="{06375649-C143-495E-A496-C962E5B4488E}" disabled="false" />
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{e48b9fc1-3917-424e-8724-a87dc408ad45}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{9a12c8fa-e92e-49a2-84b0-306928ce510b}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{78980e46-e87f-4b26-b539-2fc4febab515}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{de61c4b5-c104-4474-89af-a3cd37b9aa17}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{28e6072b-6de8-4b38-bed0-e6558cac2de9}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{3f36de75-fa9a-4262-a4fd-e0086730ac4e}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{8f2856ce-7720-491e-b5c6-eb22282e9edc}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{3658e0b7-9786-4ad5-af45-7ebd804bcbff}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+      <formLibraries>
+        <Library name="hfz_/js/servicecase.js" libraryUniqueId="{76ea61a5-61e5-40f4-90b4-e0a46bc0b5b1}" />
+      </formLibraries>
+      <events>
+        <event name="onload" application="false" active="false">
+          <Handlers>
+            <Handler functionName="HFZ.ServiceCase.onLoad" libraryName="hfz_/js/servicecase.js" handlerUniqueId="{59c95994-2717-4b2a-b754-f31d8bb941d5}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+      </events>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

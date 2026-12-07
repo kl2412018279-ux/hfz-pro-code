@@ -1,0 +1,129 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hfz_sharedcommondataserviceforapps_88dc3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Recurrence": {
+          "recurrence": {
+            "frequency": "Hour",
+            "interval": 1,
+            "startTime": "2026-12-07T02:00:00Z"
+          },
+          "metadata": {
+            "operationMetadataId": "a2957cfb-2ebf-4833-9421-1e133566f547"
+          },
+          "type": "Recurrence"
+        }
+      },
+      "actions": {
+        "List_open_cases": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "59c0a6c0-7913-4890-aa42-0a350a16e574"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "hfz_servicecases",
+              "$select": "hfz_servicecaseid,hfz_dueby,hfz_slastatus,createdon",
+              "$filter": "hfz_casestatus ne 814520003 and hfz_casestatus ne 814520004 and hfz_dueby ne null"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Apply_to_each": {
+          "foreach": "@outputs('List_open_cases')?['body/value']",
+          "actions": {
+            "New_SLA": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "65477170-e958-4d7c-8948-5e2371aa43c3"
+              },
+              "type": "Compose",
+              "inputs": "@if(less(ticks(item()?['hfz_dueby']), ticks(utcNow())), 814520002, if(lessOrEquals(sub(ticks(item()?['hfz_dueby']), ticks(utcNow())), div(sub(ticks(item()?['hfz_dueby']), ticks(item()?['createdon'])), 4)), 814520001, 814520000))"
+            },
+            "Condition": {
+              "actions": {
+                "Update_SLA_Status": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "c2200d69-635a-4e1e-bf29-4edc36a5e867"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "hfz_servicecases",
+                      "recordId": "@item()?['hfz_servicecaseid']",
+                      "item/hfz_slastatus": "@outputs('New_SLA')"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "New_SLA": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "not": {
+                  "equals": [
+                    "@outputs('New_SLA')",
+                    "@item()?['hfz_slastatus']"
+                  ]
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "b69c2465-e141-4244-8080-4a27f09b9872"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "List_open_cases": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "d905a85a-4c84-4535-a58d-5b1ba14ac086"
+          },
+          "type": "Foreach"
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

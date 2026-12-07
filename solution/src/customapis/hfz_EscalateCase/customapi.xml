@@ -1,0 +1,19 @@
+<customapi uniquename="hfz_EscalateCase">
+  <allowedcustomprocessingsteptype>0</allowedcustomprocessingsteptype>
+  <bindingtype>1</bindingtype>
+  <boundentitylogicalname>hfz_servicecase</boundentitylogicalname>
+  <description default="Raises a service case to High priority, flags it as escalated and adds a note.">
+    <label description="Raises a service case to High priority, flags it as escalated and adds a note." languagecode="1033" />
+  </description>
+  <displayname default="Escalate Case">
+    <label description="Escalate Case" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isfunction>0</isfunction>
+  <isprivate>0</isprivate>
+  <name>Escalate Case</name>
+  <plugintypeid>
+    <plugintypeexportkey>4D1C834A34FF4B13055695F66B47957DEF4D64E9F2E7AF359C6290904D35AF03</plugintypeexportkey>
+  </plugintypeid>
+  <workflowsdkstepenabled>0</workflowsdkstepenabled>
+</customapi>

@@ -1,0 +1,302 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_office365users": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hfz_sharedoffice365users_13f51"
+        },
+        "api": {
+          "name": "shared_office365users"
+        }
+      },
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hfz_sharedcommondataserviceforapps_88dc3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_approvals": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hfz_sharedapprovals_b7446"
+        },
+        "api": {
+          "name": "shared_approvals"
+        }
+      },
+      "shared_office365": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hfz_sharedoffice365_8819b"
+        },
+        "api": {
+          "name": "shared_office365"
+        }
+      },
+      "shared_hfz-20bnm-20exchange-20rates-5f66bf1f50a8d0d44c-b6e060909fb9b495": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hfz_sharedhfz20bnm20exchange20rates5f66bf1f50a8d0d44cb6e060909fb9b49_e7b6b"
+        },
+        "api": {
+          "name": "shared_hfz-20bnm-20exchange-20rates-5f66bf1f50a8d0d44c-b6e060909fb9b495",
+          "logicalName": "hfz_hfz-20bnm-20exchange-20rates"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "HFZ Renewal Window Days (hfz_HFZRenewalWindowDays)": {
+          "defaultValue": 60,
+          "type": "Int",
+          "metadata": {
+            "schemaName": "hfz_HFZRenewalWindowDays",
+            "description": "Days before a lease end date to ask for renewal approval"
+          }
+        }
+      },
+      "triggers": {
+        "Recurrence": {
+          "recurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "timeZone": "Singapore Standard Time",
+            "startTime": "2026-12-07T02:00:00Z",
+            "schedule": {
+              "hours": [
+                "9"
+              ],
+              "minutes": [
+                0
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "b554ff63-167b-4d4f-baa3-58257499bb4e"
+          },
+          "type": "Recurrence"
+        }
+      },
+      "actions": {
+        "Window_days": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "27f72d2c-c9d8-46f8-bcf7-de26b943529d"
+          },
+          "type": "Compose",
+          "inputs": "@parameters('HFZ Renewal Window Days (hfz_HFZRenewalWindowDays)')"
+        },
+        "Get_my_profile": {
+          "runAfter": {
+            "Window_days": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "bca51a19-3953-43c7-a063-afc08d4395c2"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_office365users",
+              "operationId": "MyProfile_V2",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365users"
+            },
+            "parameters": {},
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "List_leases_ending_soon": {
+          "runAfter": {
+            "USD_rate": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "1b5444a1-18e3-497c-8566-83adbf2142c4"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "hfz_leases",
+              "$select": "hfz_leaseid,hfz_name,hfz_enddate,hfz_monthlyrent",
+              "$filter": "hfz_leasestatus eq 814520000 and hfz_enddate ge @{formatDateTime(utcNow(), 'yyyy-MM-ddT00:00:00Z')} and hfz_enddate le @{formatDateTime(addDays(utcNow(), int(outputs('Window_days'))), 'yyyy-MM-ddT00:00:00Z')}"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Apply_to_each": {
+          "foreach": "@outputs('List_leases_ending_soon')?['body/value']",
+          "actions": {
+            "Mark_Expiring": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "0de4b491-6512-4315-a1c8-e60d8d414d57"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "hfz_leases",
+                  "recordId": "@item()?['hfz_leaseid']",
+                  "item/hfz_leasestatus": 814520001
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Wait_for_approval": {
+              "runAfter": {
+                "Mark_Expiring": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "0b9b017c-d65c-4220-8fbb-30a89c7ea0e4"
+              },
+              "type": "OpenApiConnectionWebhook",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_approvals",
+                  "operationId": "StartAndWaitForAnApproval",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_approvals"
+                },
+                "parameters": {
+                  "approvalType": "Basic",
+                  "WebhookApprovalCreationInput/title": "Renew lease @{items('Apply_to_each')?['hfz_name']} for 12 months?",
+                  "WebhookApprovalCreationInput/assignedTo": "@{outputs('Get_my_profile')?['body/userPrincipalName']};",
+                  "WebhookApprovalCreationInput/details": "**Lease:** @{items('Apply_to_each')?['hfz_name']}\n**Current end date:** @{formatDateTime(item()?['hfz_enddate'], 'dd MMM yyyy')}\n**Monthly rent:** RM @{formatNumber(item()?['hfz_monthlyrent'], 'N2')}\n**Monthly rent in USD (BNM rate @{body('USD_rate')?['data']?['rate']?['date']}):** USD @{formatNumber(div(float(item()?['hfz_monthlyrent']), div(add(float(body('USD_rate')?['data']?['rate']?['buying_rate']), float(body('USD_rate')?['data']?['rate']?['selling_rate'])), 2)), 'N2')}\n**If approved, new end date:** @{addToTime(item()?['hfz_enddate'], 12, 'Month', 'dd MMM yyyy')}",
+                  "WebhookApprovalCreationInput/itemLink": "https://orgb6852649.crm5.dynamics.com/main.aspx?appid=bcbc6996-95ef-f111-84eb-00224818f745&pagetype=entityrecord&etn=hfz_lease&id=@{items('Apply_to_each')?['hfz_leaseid']}",
+                  "WebhookApprovalCreationInput/itemLinkDescription": "Open lease",
+                  "WebhookApprovalCreationInput/enableNotifications": true,
+                  "WebhookApprovalCreationInput/enableReassignment": true
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Condition": {
+              "actions": {
+                "Update_a_row": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "b19f2c4f-5fc4-4b8c-85c0-d31aea64847a"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "hfz_leases",
+                      "recordId": "@item()?['hfz_leaseid']",
+                      "item/hfz_enddate": "@addToTime(item()?['hfz_enddate'], 12, 'Month')",
+                      "item/hfz_leasestatus": 814520000
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "Wait_for_approval": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {
+                  "Email_me": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "f1542f51-07c2-4735-b393-3604aff63cce"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_office365",
+                        "operationId": "SendEmailV2",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                      },
+                      "parameters": {
+                        "emailMessage/To": "@outputs('Get_my_profile')?['body/userPrincipalName']",
+                        "emailMessage/Subject": "Lease @{items('Apply_to_each')?['hfz_name']} was not renewed",
+                        "emailMessage/Body": "<p>The renewal for @{items('Apply_to_each')?['hfz_name']} was rejected. The lease stays Expiring and ends on @{formatDateTime(item()?['hfz_enddate'], 'dd MMM yyyy')}.</p>",
+                        "emailMessage/Importance": "Normal"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  }
+                }
+              },
+              "expression": {
+                "equals": [
+                  "@outputs('Wait_for_approval')?['body/outcome']",
+                  "Approve"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "dec733d8-1865-4eda-8fc4-d5cdfda06c6b"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "List_leases_ending_soon": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "dc0946cb-8ae7-4b88-a0b1-2d5126b967dd"
+          },
+          "type": "Foreach"
+        },
+        "USD_rate": {
+          "runAfter": {
+            "Get_my_profile": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "c5bff391-08dd-40d6-9dbb-05d91c807894"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_hfz-20bnm-20exchange-20rates-5f66bf1f50a8d0d44c-b6e060909fb9b495",
+              "operationId": "GetExchangeRate",
+              "apiId": ""
+            },
+            "parameters": {
+              "currency_code": "USD"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

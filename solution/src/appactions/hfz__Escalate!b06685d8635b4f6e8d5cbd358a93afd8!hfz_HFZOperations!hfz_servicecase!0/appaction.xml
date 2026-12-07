@@ -1,0 +1,32 @@
+<appaction uniquename="hfz__Escalate!b06685d8635b4f6e8d5cbd358a93afd8!hfz_HFZOperations!hfz_servicecase!0">
+  <appmoduleid>
+    <uniquename>hfz_HFZOperations</uniquename>
+  </appmoduleid>
+  <buttonlabeltext default="Escalate">
+    <label description="Escalate" languagecode="1033" />
+  </buttonlabeltext>
+  <context>1</context>
+  <contextentity>
+    <logicalname>hfz_servicecase</logicalname>
+  </contextentity>
+  <contextvalue>hfz_servicecase</contextvalue>
+  <fonticon>Arrow</fonticon>
+  <hidden>0</hidden>
+  <iscustomizable>1</iscustomizable>
+  <isdisabled>0</isdisabled>
+  <isgrouptitlehidden>0</isgrouptitlehidden>
+  <location>0</location>
+  <name>Escalate!b06685d8635b4f6e8d5cbd358a93afd8</name>
+  <onclickeventjavascriptfunctionname>HFZ.ServiceCase.escalate</onclickeventjavascriptfunctionname>
+  <onclickeventjavascriptparameters>[{"type":5}]</onclickeventjavascriptparameters>
+  <onclickeventjavascriptwebresourceid>
+    <webresourceid>9094389e-f5f1-f111-a5ee-00224818f745</webresourceid>
+  </onclickeventjavascriptwebresourceid>
+  <onclickeventtype>2</onclickeventtype>
+  <origin>0</origin>
+  <sequence>100100015.0000000000</sequence>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+  <type>0</type>
+  <visibilitytype>0</visibilitytype>
+</appaction>

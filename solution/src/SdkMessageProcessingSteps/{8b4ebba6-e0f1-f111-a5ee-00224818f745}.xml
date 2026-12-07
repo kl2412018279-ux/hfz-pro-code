@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SdkMessageProcessingStep Name="HFZ.Plugins.CaseLifecycle: Update of hfz_servicecase" SdkMessageProcessingStepId="{8b4ebba6-e0f1-f111-a5ee-00224818f745}" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <SdkMessageId>20bebb1b-ea3e-db11-86a7-000a3a5473e8</SdkMessageId>
+  <PluginTypeExportKey>CF8BA72C6B18ED25A81C6465A96A3100342F945BF43BFB06638248A8BE1484DB</PluginTypeExportKey>
+  <PrimaryEntity>hfz_servicecase</PrimaryEntity>
+  <AsyncAutoDelete>0</AsyncAutoDelete>
+  <Description>HFZ.Plugins.CaseLifecycle: Update of hfz_servicecase</Description>
+  <FilteringAttributes>hfz_priority,hfz_casestatus</FilteringAttributes>
+  <ImpersonatingUserIdName></ImpersonatingUserIdName>
+  <InvocationSource>1</InvocationSource>
+  <Mode>0</Mode>
+  <Rank>1</Rank>
+  <EventHandlerTypeCode>4602</EventHandlerTypeCode>
+  <Stage>20</Stage>
+  <IsCustomizable>1</IsCustomizable>
+  <IsHidden>0</IsHidden>
+  <SupportedDeployment>0</SupportedDeployment>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <SdkMessageProcessingStepImages>
+    <SdkMessageProcessingStepImage Name="PreImage">
+      <SdkMessageProcessingStepImageId>{914ebba6-e0f1-f111-a5ee-00224818f745}</SdkMessageProcessingStepImageId>
+      <Attributes>createdon,hfz_dueby,hfz_casestatus</Attributes>
+      <EntityAlias>PreImage</EntityAlias>
+      <ImageType>0</ImageType>
+      <MessagePropertyName>Target</MessagePropertyName>
+      <IsCustomizable>1</IsCustomizable>
+    </SdkMessageProcessingStepImage>
+  </SdkMessageProcessingStepImages>
+</SdkMessageProcessingStep>

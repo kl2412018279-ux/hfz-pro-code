@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{2fd5c1cd-a64b-4240-a290-6f89427e7223}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hfz_name" select="1" icon="1" preview="1">
+        <row name="result" id="hfz_servicecaseid">
+          <cell name="hfz_name" width="300" />
+          <cell name="createdon" width="125" />
+          <cell name="hfz_casenumber" width="117" />
+          <cell name="hfz_category" width="100" />
+          <cell name="hfz_priority" width="100" />
+          <cell name="hfz_casestatus" width="105" />
+          <cell name="hfz_dueby" width="100" />
+          <cell name="hfz_slastatus" width="105" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="hfz_servicecase">
+          <attribute name="hfz_servicecaseid" />
+          <attribute name="hfz_name" />
+          <attribute name="createdon" />
+          <order attribute="hfz_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="hfz_casenumber" />
+          <attribute name="hfz_category" />
+          <attribute name="hfz_priority" />
+          <attribute name="hfz_casestatus" />
+          <attribute name="hfz_dueby" />
+          <attribute name="hfz_slastatus" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Service Cases" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

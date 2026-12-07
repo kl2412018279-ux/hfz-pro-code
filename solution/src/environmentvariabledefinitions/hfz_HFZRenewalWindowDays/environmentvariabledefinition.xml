@@ -1,0 +1,14 @@
+<environmentvariabledefinition schemaname="hfz_HFZRenewalWindowDays">
+  <defaultvalue>60</defaultvalue>
+  <description default="Days before a lease end date to ask for renewal approval">
+    <label description="Days before a lease end date to ask for renewal approval" languagecode="1033" />
+  </description>
+  <displayname default="HFZ Renewal Window Days">
+    <label description="HFZ Renewal Window Days" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000001</type>
+</environmentvariabledefinition>

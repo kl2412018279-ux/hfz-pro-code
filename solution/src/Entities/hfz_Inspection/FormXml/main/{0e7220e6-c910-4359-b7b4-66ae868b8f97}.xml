@@ -1,0 +1,172 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{0e7220e6-c910-4359-b7b4-66ae868b8f97}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls">
+      <tabs>
+        <tab verticallayout="true" id="{acc84f1a-022c-4ff2-83b8-88298fab475f}" IsUserDefined="1">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{deeae930-79cc-4e8a-be33-fd26ac8a7476}">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{2e763bbe-4867-4c74-95c2-094db754514a}">
+                        <labels>
+                          <label description="Inspection Number" languagecode="1033" />
+                        </labels>
+                        <control id="hfz_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="hfz_name" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{39e5f678-d39d-41dd-b0f4-b1ea93efc6f1}">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{24c732cf-5a83-4d60-9761-b073aa5963e7}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Unit " languagecode="1033" />
+                        </labels>
+                        <control id="hfz_unit" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hfz_unit" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d68c9992-623a-4b7b-815d-350f76969442}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description=" Inspection Date " languagecode="1033" />
+                        </labels>
+                        <control id="hfz_inspectiondate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="hfz_inspectiondate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{fe9aae43-c8ee-4a9b-bc97-29e0bc9c110d}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description=" Inspector" languagecode="1033" />
+                        </labels>
+                        <control id="hfz_inspector" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hfz_inspector" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3b3b8a46-141e-46df-a013-bbbb6e79ca00}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Result " languagecode="1033" />
+                        </labels>
+                        <control id="hfz_result" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="hfz_result" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{47f1700c-939f-44de-bdce-f77551501ba1}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Notes " languagecode="1033" />
+                        </labels>
+                        <control id="hfz_notes" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="hfz_notes" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{04076a79-96f0-418b-b327-8e6268d302f2}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Latitude " languagecode="1033" />
+                        </labels>
+                        <control id="hfz_latitude" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="hfz_latitude" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7746b4bf-e1ac-4d64-b891-7049efbd9bd9}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Longitude " languagecode="1033" />
+                        </labels>
+                        <control id="hfz_longitude" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="hfz_longitude" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{fef5d21c-a0f6-45f6-b41b-da896a2f4479}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Photo " languagecode="1033" />
+                        </labels>
+                        <control id="hfz_photo" classid="{7E548B0D-209C-477B-9DCD-F0F44472381D}" datafieldname="hfz_photo" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{9eccb646-dec1-459d-b567-4928e566eb44}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Signature " languagecode="1033" />
+                        </labels>
+                        <control id="hfz_signature" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="hfz_signature" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{680e56a6-36c2-4e4c-9ff9-748a700ec20a}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{44af39f2-d80d-4ef1-85c6-2482a20e33e9}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{aca001c3-4ef5-47db-9feb-84e7ae836a29}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{c052b57f-ffe4-4b27-9ab1-828b18cd78b0}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{e7c290f8-e32e-428c-be66-d42867f03793}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{896bfbe9-0a1d-4f28-bf91-c3cfa72896f5}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{ffd235c8-eae4-4fee-9220-54e8e8f12e6d}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{24a513b9-9878-4dd4-86fb-dc6c50f1ae61}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

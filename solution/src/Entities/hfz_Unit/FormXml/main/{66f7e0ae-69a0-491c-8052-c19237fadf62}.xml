@@ -1,0 +1,188 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{66f7e0ae-69a0-491c-8052-c19237fadf62}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls">
+      <tabs>
+        <tab verticallayout="true" id="{db129b39-cd4c-440f-b0ca-99f92a51dbe7}" IsUserDefined="1">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{ec1d70d3-0ec2-4aed-b9ae-03ceed232a99}">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{24c6c259-e150-4836-8639-a3a553a07f77}">
+                        <labels>
+                          <label description="Unit Code" languagecode="1033" />
+                        </labels>
+                        <control id="hfz_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="hfz_name" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{91fac5fb-8e1c-44d6-8d75-bce2cee7643f}">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell locklevel="0" id="{ee3760e5-2f78-4089-92b6-37b35239733e}" rowspan="4" colspan="1" auto="false">
+                        <labels>
+                          <label description="Leases" languagecode="1033" />
+                        </labels>
+                        <control indicationOfSubgrid="true" id="Subgrid_new_1" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <ChartGridMode>All</ChartGridMode>
+                            <RelationshipName>hfz_lease_Unit_hfz_unit</RelationshipName>
+                            <TargetEntityType>hfz_lease</TargetEntityType>
+                            <ViewId>{2EFC299D-88EF-F111-84EB-00224818F745}</ViewId>
+                            <ViewIds>{2FFAEDA2-C6A2-486A-835F-4698EEEA090B},{2EFC299D-88EF-F111-84EB-00224818F745}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row>
+                      <cell locklevel="0" id="{a1f43d03-d6a6-42c8-8c71-74aa9e3077d4}" rowspan="4" colspan="1" auto="false">
+                        <labels>
+                          <label description="Inspections" languagecode="1033" />
+                        </labels>
+                        <control indicationOfSubgrid="true" id="Subgrid_new_2" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <ChartGridMode>All</ChartGridMode>
+                            <RelationshipName>hfz_inspection_Unit_hfz_unit</RelationshipName>
+                            <TargetEntityType>hfz_inspection</TargetEntityType>
+                            <ViewId>{d7a196ed-0ebe-4c80-8363-368fb50b2eeb}</ViewId>
+                            <ViewIds>{d7a196ed-0ebe-4c80-8363-368fb50b2eeb}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row>
+                      <cell id="{554d85f7-936d-470a-9292-bb5108a0b2b6}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Zone" languagecode="1033" />
+                        </labels>
+                        <control id="hfz_zone" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="hfz_zone" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a732fc87-f5cd-42cf-ad81-45b44b66e672}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Size sqft" languagecode="1033" />
+                        </labels>
+                        <control id="hfz_sizesqft" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="hfz_sizesqft" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{252e0860-9c5d-4304-ba80-471e76cdd23e}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Monthly Rent" languagecode="1033" />
+                        </labels>
+                        <control id="hfz_monthlyrent" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="hfz_monthlyrent" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{80ee69a9-e8c7-497b-a523-dbbf437a1284}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Unit Status" languagecode="1033" />
+                        </labels>
+                        <control id="hfz_unitstatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="hfz_unitstatus" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0cabb134-c543-4d26-bf30-7d5161da38ae}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Currency" languagecode="1033" />
+                        </labels>
+                        <control id="transactioncurrencyid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="transactioncurrencyid" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{281daa66-22a3-44b0-91ca-d12227c2edb0}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{cd13efe1-722b-4b7f-bcf8-67bb30d1e24d}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{40ff6302-7873-4d32-bc39-c68b3d27109f}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{888b3c4b-35d3-457e-8f21-85f3cc793dce}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{615e56c1-4018-43e8-a34f-07e6ab60943d}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{5907cb7d-83a3-45fc-a016-8beaf499e456}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{24149513-68cd-4785-a2d4-ff42e4d8c187}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{cdd5c882-2b18-4a59-a441-ab057a5a0bfd}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

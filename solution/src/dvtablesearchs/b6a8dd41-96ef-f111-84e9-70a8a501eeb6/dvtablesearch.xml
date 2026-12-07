@@ -1,0 +1,11 @@
+<dvtablesearch dvtablesearchid="b6a8dd41-96ef-f111-84e9-70a8a501eeb6">
+  <appmoduleuniquename>hfz_HFZOperations</appmoduleuniquename>
+  <iscustomizable>1</iscustomizable>
+  <m365appmoduleid>
+    <uniquename>hfz_HFZOperations</uniquename>
+  </m365appmoduleid>
+  <name>M365_Primary_model_hfz_HFZOperations</name>
+  <searchtype>0</searchtype>
+  <statecode>1</statecode>
+  <statuscode>2</statuscode>
+</dvtablesearch>

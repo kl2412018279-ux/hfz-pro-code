@@ -1,0 +1,9 @@
+<pluginpackage uniquename="hfz_HFZ.Plugins">
+  <exportkeyversion>1</exportkeyversion>
+  <iscustomizable>1</iscustomizable>
+  <name>hfz_HFZ.Plugins</name>
+  <package mimetype="application/octet-stream">hfz_HFZ.Plugins.nupkg</package>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+  <version>1.0.0</version>
+</pluginpackage>

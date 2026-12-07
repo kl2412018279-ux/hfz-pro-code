@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Connector xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <connectorid>5629ab18-dcce-4e07-b2ff-ddf021c4ea2d</connectorid>
+  <description>Official Bank Negara Malaysia exchange rates (ringgit against foreign currencies) from the BNM Open API. No API key needed.</description>
+  <displayname>HFZ BNM Exchange Rates</displayname>
+  <iconbrandcolor>#007ee5</iconbrandcolor>
+  <name>hfz_hfz-20bnm-20exchange-20rates</name>
+  <connectortype>1</connectortype>
+  <openapidefinition>/Connector/hfz_hfz-20bnm-20exchange-20rates_openapidefinition.json</openapidefinition>
+  <connectionparameters>/Connector/hfz_hfz-20bnm-20exchange-20rates_connectionparameters.json</connectionparameters>
+  <policytemplateinstances>/Connector/hfz_hfz-20bnm-20exchange-20rates_policytemplateinstances.json</policytemplateinstances>
+  <iconblob>/Connector/hfz_hfz-20bnm-20exchange-20rates_iconblob.Png</iconblob>
+</Connector>
